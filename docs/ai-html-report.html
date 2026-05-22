@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 결과물, 왜 HTML로 받아야 할까? (바쁜 와플인을 위한 5분 보고서)</title>
+  <meta name="description" content="AI가 작성한 글자 폭탄 마크다운(.md) 대신 시각적인 HTML(.html)로 업무 생산성을 200% 끌어올리는 비결을 바쁜 와플인 관점에서 설명합니다." />
+  
+  <!-- Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Premium Modern Design System with Vanilla CSS */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      
+      --primary: #4f46e5;      /* Royal Indigo */
+      --primary-light: #e0e7ff;
+      --accent: #f97316;       /* Bright Bronze Orange */
+      --accent-light: #ffedd5;
+      --emerald: #10b981;      /* Emerald Green */
+      --emerald-light: #d1fae5;
+      --rose: #ef4444;         /* Rose Red */
+      --rose-light: #fee2e2;
+
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-border: rgba(15, 23, 42, 0.06);
+      --card-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.04);
+      --card-shadow-hover: 0 20px 40px -15px rgba(79, 70, 229, 0.1);
+      
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Pretendard', sans-serif;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+
+    /* Decorative Shapes in Background */
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+      opacity: 0.5;
+    }
+    .shape-1 {
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: var(--primary-light);
+    }
+    .shape-2 {
+      top: 500px;
+      left: -200px;
+      width: 500px;
+      height: 500px;
+      background: var(--accent-light);
+    }
+
+    /* Layout Elements */
+    .container {
+      max-w: 1040px;
+      width: 90%;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    /* Staggered Reveal Animation */
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .reveal-delay-1 { animation-delay: 0.15s; }
+    .reveal-delay-2 { animation-delay: 0.3s; }
+    .reveal-delay-3 { animation-delay: 0.45s; }
+    .reveal-delay-4 { animation-delay: 0.6s; }
+
+    /* Header & Hero Section */
+    .hero {
+      padding: 100px 0 60px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 40px auto;
+      word-break: keep-all;
+      font-weight: 500;
+    }
+
+    .meta-grid {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      padding: 15px 0;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .meta-item strong {
+      color: var(--text-muted);
+    }
+
+    /* Core Problem: Section 1 */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-title-wrapper {
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      color: var(--text-main);
+    }
+
+    /* Problem Grid Layout */
+    .problem-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .problem-box {
+        grid-template-columns: 1fr;
+        padding: 24px;
+        gap: 30px;
+      }
+      .hero-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    .problem-illus {
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 25px;
+      color: #94a3b8;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      height: 320px;
+      overflow-y: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .problem-illus::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, transparent 0%, #0f172a 100%);
+      pointer-events: none;
+    }
+
+    .problem-illus h4 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+      font-family: var(--font-sans);
+    }
+
+    .problem-illus strong {
+      color: #f43f5e;
+    }
+
+    .problem-points {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pain-card {
+      display: flex;
+      gap: 16px;
+      background: #fff;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      transition: var(--transition-smooth);
+    }
+
+    .pain-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(239, 68, 68, 0.2);
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.05);
+    }
+
+    .pain-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--rose-light);
+      color: var(--rose);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      shrink-0: 0;
+    }
+
+    .pain-card h4 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .pain-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Comparison Slider Section */
+    .compare-wrapper {
+      position: relative;
+    }
+
+    /* Elegant Custom Interactive Tab System */
+    .tab-control {
+      display: flex;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.04);
+      padding: 6px;
+      border-radius: 99px;
+      max-w: 320px;
+      margin: 0 auto 30px auto;
+      border: 1px solid rgba(15, 23, 42, 0.02);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition-smooth);
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    }
+
+    .compare-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      position: relative;
+    }
+
+    @media (max-width: 900px) {
+      .compare-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-panel {
+      background: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+    }
+
+    .compare-panel.md-mode {
+      background: #0f172a;
+      color: #94a3b8;
+      border-color: rgba(255,255,255,0.05);
+    }
+
+    .compare-panel.md-mode .panel-title {
+      color: #fff;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+    }
+
+    .compare-panel.md-mode .panel-header {
+      border-bottom-color: rgba(255,255,255,0.08);
+    }
+
+    .panel-badge {
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: var(--font-display);
+    }
+
+    .badge-md {
+      background: #334155;
+      color: #cbd5e1;
+    }
+
+    .badge-html {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .panel-meta {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    .panel-title {
+      font-size: 1.3rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .markdown-raw {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    /* HTML visual simulation */
+    .html-visual {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .visual-header {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .visual-header h5 {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .visual-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .visual-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-chip {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .metric-val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: var(--font-display);
+    }
+
+    .metric-val.risk {
+      color: var(--rose);
+    }
+
+    .visual-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .list-card {
+      background: #fff;
+      border: 1px solid #f1f5f9;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+      transition: var(--transition-smooth);
+    }
+
+    .list-card:hover {
+      border-color: var(--primary-light);
+      transform: translateX(2px);
+    }
+
+    .list-tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tag-high { background: var(--rose); }
+    .tag-med { background: var(--accent); }
+
+    .list-body h6 {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .list-body p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Benefits Section 3 */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .benefit-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(79, 70, 229, 0.15);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .benefit-card:hover::before {
+      opacity: 1;
+    }
+
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.05);
+    }
+
+    .benefit-card:nth-child(2) .benefit-icon {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .benefit-card:nth-child(3) .benefit-icon {
+      background: var(--emerald-light);
+      color: var(--emerald);
+    }
+
+    .benefit-card h3 {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .benefit-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Accordion Details Section */
+    .usecase-box {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    details {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-smooth);
+    }
+
+    details[open] {
+      border-color: rgba(79, 70, 229, 0.2);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    summary {
+      padding: 24px 30px;
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      user-select: none;
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .summary-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    summary:hover {
+      background: rgba(79, 70, 229, 0.02);
+    }
+
+    .summary-chevron {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: var(--transition-smooth);
+    }
+
+    details[open] .summary-chevron {
+      transform: rotate(180deg);
+      stroke: var(--primary);
+    }
+
+    .details-content {
+      padding: 0 30px 24px 74px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(15, 23, 42, 0.03);
+      padding-top: 20px;
+    }
+
+    .details-content p {
+      margin-bottom: 12px;
+    }
+
+    .details-content ul {
+      list-style-position: inside;
+      margin-left: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .details-content li::marker {
+      color: var(--accent);
+    }
+
+    /* Prompt Clipboard Area */
+    .cta-prompt-box {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      border-radius: 28px;
+      padding: 40px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px -10px rgba(15,23,42,0.3);
+      border: 1px solid rgba(255,255,255,0.08);
+      margin-top: 60px;
+    }
+
+    .cta-prompt-box::after {
+      content: '';
+      position: absolute;
+      top: -150px;
+      right: -150px;
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      filter: blur(100px);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .cta-header {
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .cta-header h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-header p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .prompt-snippet {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .prompt-code {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .prompt-code strong {
+      color: #ffedd5;
+      border-bottom: 2px dashed var(--accent);
+      padding-bottom: 2px;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      border: none;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: #6366f1;
+      transform: translateY(-2px);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Footer styles */
+    .footer {
+      text-align: center;
+      padding-top: 60px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* CLI Guide Styles */
+    .cli-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .cli-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cli-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(79, 70, 229, 0.18);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .cli-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cli-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .bg-claude { background: #d97706; }
+    .bg-codex { background: #0f172a; }
+    .bg-gemini { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); }
+
+    .cli-brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .cli-brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .cli-code-wrapper {
+      position: relative;
+      margin: 14px 0;
+    }
+
+    .cli-mini-copy {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      color: #94a3b8;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      z-index: 10;
+    }
+
+    .cli-mini-copy:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .cli-mini-copy:active {
+      transform: scale(0.92);
+    }
+
+    .cli-code-block {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 16px 48px 16px 16px;
+      color: #cbd5e1;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .cli-code-block span.comment {
+      color: #64748b;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .cli-code-block span.rule-text {
+      color: #e2e8f0;
+      font-weight: 400;
+    }
+
+    .cli-tip {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      padding-top: 14px;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+  </style>
+</head>
+<body class="reveal">
+
+  <!-- Floating Decorative Elements -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+
+  <!-- HERO SECTION -->
+  <header class="hero container">
+    <div class="badge reveal">
+      <span class="badge-dot"></span>
+      바쁜 와플인을 위한 5분 요약 보고서
+    </div>
+    <h1 class="hero-title reveal reveal-delay-1">
+      AI가 준 텍스트 뭉치,<br/><span>왜 자꾸 읽기 답답할까?</span>
+    </h1>
+    <p class="hero-desc reveal reveal-delay-2">
+      이유는 '마크다운(.md)'에 있었습니다. 프롬프트에 딱 한 줄만 추가해 <br/>
+      결과를 단일 HTML로 받았을 때 열리는 획기적인 업무 능률을 만나보세요.
+    </p>
+
+    <div class="meta-grid reveal reveal-delay-3">
+      <div class="meta-item">작성자: <strong>기원우 / IT기획운영팀</strong></div>
+      <div class="meta-item">목적: <strong>협업 효율 200% 증가</strong></div>
+      <div class="meta-item">독자: <strong>동료 및 기획자 대상</strong></div>
+    </div>
+  </header>
+
+  <!-- PROBLEM SECTION -->
+  <main class="container">
+    <section class="section reveal reveal-delay-4">
+      <div class="section-title-wrapper">
+        <span class="section-label">THE PROBLEM</span>
+        <h2 class="section-title">스마트하게 물어보고, 어렵게 해독하기</h2>
+      </div>
+      
+      <div class="problem-box">
+        <div class="problem-illus">
+          <h4>📑 받은답변.md</h4>
+          <p># 프로젝트 진행 상황 보고서</p>
+          <br/>
+          <p>## 1. 일정 분석</p>
+          <p>현재 스프린트 4단계에서 일정 리스크가 발생하였습니다. 외부 결제 모듈 API 연동 과정에서 지연이 발견되어 전체 마일스톤이 약 2주 지연될 위기에 처해 있습니다. <strong>(HIGH RISK)</strong></p>
+          <br/>
+          <p>## 2. 권장 대책</p>
+          <p>- 개발 리소스를 선제적으로 1명 추가 배치할 것을 검토합니다.<br/>- 백엔드 팀과 긴밀한 점검 회의가 내일 오전 예정되어 있습니다.</p>
+        </div>
+
+        <div class="problem-points">
+          <div class="pain-card">
+            <div class="pain-icon">!</div>
+            <div class="pain-body">
+              <h4>바쁜 하루, 끝없는 텍스트</h4>
+              <p>어디가 중요한지 직접 다 읽기 전에는 도무지 알 수 없습니다. 텍스트 스크롤에 뇌가 쉽게 피로해집니다.</p>
+            </div>
+          </div>
+
+          <div class="pain-card">
+            <div class="pain-icon">!</div>
+            <div class="pain-body">
+              <h4>중요도 필터링 부재</h4>
+              <p>글자는 크기만 다를 뿐 모두 회색과 검은색입니다. 위험 경보가 피부로 와닿지 않습니다.</p>
+            </div>
+          </div>
+
+          <div class="pain-card">
+            <div class="pain-icon">!</div>
+            <div class="pain-body">
+              <h4>공유 시 서식 깨짐</h4>
+              <p>메일이나 슬랙에 복사-붙여넣기 하는 순간, 깔끔하게 정리된 표와 문단이 순식간에 망가집니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE COMPARISON SECTION -->
+    <section class="section">
+      <div class="section-title-wrapper">
+        <span class="section-label">VISUAL COMPARISON</span>
+        <h2 class="section-title">글자 뭉치와 시각적 도구의 극명한 차이</h2>
+      </div>
+
+      <!-- Tab System -->
+      <div class="tab-control">
+        <button class="tab-btn active" onclick="switchTab('html')">✨ HTML (시각화)</button>
+        <button class="tab-btn" onclick="switchTab('md')">📄 마크다운 (텍스트)</button>
+      </div>
+
+      <div class="compare-wrapper">
+        <div class="compare-container">
+          
+          <!-- Column 1: Static Description -->
+          <div style="display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+            <h3 style="font-size: 1.6rem; color: var(--text-main);">동료가 5초 만에 <br/>행동하게 만드는 소통</h3>
+            <p style="color: var(--text-muted); font-size: 1rem; line-height: 1.7;">
+              두 방식은 AI가 분석해 준 <strong>완벽히 동일한 결과</strong>를 보여주고 있습니다. 하지만 보고를 받는 상사나 동료의 반응은 완전히 달라집니다.
+            </p>
+            <div style="background: var(--primary-light); padding: 20px; border-radius: 16px; border-left: 4px solid var(--primary);">
+              <p style="color: var(--primary); font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;">🎯 바쁜 와플인 최적화</p>
+              <p style="color: var(--text-main); font-size: 0.88rem; line-height: 1.5;">HTML로 결과를 받아 공유하면, 더블클릭 한 번에 별도 뷰어 없이 아름다운 대시보드 리포트로 작동합니다.</p>
+            </div>
+          </div>
+
+          <!-- Column 2: Swapping Panel -->
+          <div>
+            <!-- HTML Panel -->
+            <div id="html-panel" class="compare-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-badge badge-html">HTML Rendered</span>
+                  <div class="panel-title" style="margin-top: 10px;">프로젝트 지표 대시보드</div>
+                </div>
+                <div class="panel-meta">5초 안에 해독</div>
+              </div>
+              <div class="html-visual">
+                
+                <div class="visual-header">
+                  <h5>🚨 일정 지연 경보 알림</h5>
+                  <p style="margin-top: 4px;">외부 API 연동 지연으로 전체 마일스톤에 심각한 리스크 감지.</p>
+                </div>
+
+                <div class="visual-metrics">
+                  <div class="metric-chip">
+                    <span class="metric-label">예상 지연 기간</span>
+                    <span class="metric-val risk">~2주</span>
+                  </div>
+                  <div class="metric-chip">
+                    <span class="metric-label">현재 진척도</span>
+                    <span class="metric-val">62%</span>
+                  </div>
+                </div>
+
+                <div class="visual-list">
+                  <div class="list-card">
+                    <span class="list-tag tag-high">HIGH</span>
+                    <div class="list-body">
+                      <h6>일정 관리 긴급 대책</h6>
+                      <p>개발 리소스 1명 긴급 충원 검토</p>
+                    </div>
+                  </div>
+                  <div class="list-card">
+                    <span class="list-tag tag-med">MED</span>
+                    <div class="list-body">
+                      <h6>백엔드 연동 현황 점검</h6>
+                      <p>내일 오전 10시 합동 점검 세션 개최 예정</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Markdown Panel (Hidden by default) -->
+            <div id="md-panel" class="compare-panel md-mode" style="display: none;">
+              <div class="panel-header">
+                <div>
+                  <span class="panel-badge badge-md">Markdown Raw</span>
+                  <div class="panel-title" style="margin-top: 10px;">project_report.md</div>
+                </div>
+                <div class="panel-meta">해독 시간 약 1분</div>
+              </div>
+              <div class="markdown-raw"># 프로젝트 지표 대시보드
+
+* 현재 진척도: 62%
+* 예상 지연 기간: 약 2주 (HIGH RISK)
+
+## 주요 리스크 사항
+- 외부 결제 모듈 API 연동 도중 알 수 없는 응답 지연으로 통합 테스트 미완료.
+
+## 권장 완화 방안
+1. 개발 리소스 1명 긴급 충원 검토 필요 (일정 방어용)
+2. 내일 오전 10시 백엔드 합동 점검 회의 예정</div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY BENEFITS SECTION -->
+    <section class="section">
+      <div class="section-title-wrapper">
+        <span class="section-label">KEY BENEFITS</span>
+        <h2 class="section-title">바쁜 와플인 동료가 HTML에 '감동'하는 3가지 이유</h2>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">⏱️</div>
+          <h3>인지 능력 절약 (3초 스캔)</h3>
+          <p>대형 모니터에서 글자를 힘겹게 읽어 내려갈 필요가 없습니다. 핵심 데이터가 크기와 색상으로 강조되어 시각에 바로 들어옵니다.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">🎨</div>
+          <h3>스스로 설명하는 디자인</h3>
+          <p>중요도는 빨간색, 안전한 지표는 초록색. 색상 코드와 배지가 동료들에게 복잡한 텍스트보다 직관적으로 비즈니스 긴급도를 안내합니다.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">📂</div>
+          <h3>완벽한 파일 자립성</h3>
+          <p>노션 계정이 없어도, 슬랙에 들어가 보지 않아도 괜찮습니다. 오프라인에서도 웹 브라우저만 켜져 있다면 더블클릭 한 번으로 똑같이 구동됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS & USE CASES -->
+    <section class="section">
+      <div class="section-title-wrapper">
+        <span class="section-label">USE CASES</span>
+        <h2 class="section-title">이럴 때 무조건 HTML로 요청하세요</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin: 12px auto 0 auto; line-height: 1.6; font-weight: 500;">
+          모든 결과물을 HTML로 받을 필요는 없습니다. 특히 아래 4가지 시나리오에서 압도적인 효율을 체감할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="usecase-box">
+        <!-- Case A -->
+        <details open>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num">A</span>
+              <div>
+                <strong>분석 / 리뷰 보고서</strong>
+                <span style="display: block; font-size: 0.82rem; color: var(--text-light); font-weight: 500; margin-top: 2px;">"이거 분석해줘" 류의 복잡한 보고서 결과물</span>
+              </div>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">📋 활용 예시</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">프로젝트 회고, 경쟁사 분석, 코드 리뷰 요약, 데이터 분석 결과</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">💡 왜 압도적인가</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">등급 칩(HIGH/MED/LOW)과 정돈된 요약 카드가 핵심 메시지를 뇌에 직행 전달</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">⚡️ 실무 꿀팁</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">"sticky 목차를 좌측이나 상단에 넣어줘"라고 덧붙이면 호흡이 긴 문서도 한결 가벼워 보임</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Case B -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num">B</span>
+              <div>
+                <strong>회의록 / 의사결정 기록</strong>
+                <span style="display: block; font-size: 0.82rem; color: var(--text-light); font-weight: 500; margin-top: 2px;">누가, 무엇을, 왜, 어떻게 결정했는지 보존</span>
+              </div>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">📋 활용 예시</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">스프린트 플래닝 기록, 아키텍처 의사결정(ADR), 팀 1on1 미팅 노트</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">💡 왜 압도적인가</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">담당자, 데드라인, 합의 근거를 깔끔한 카드로 묶으면 한 달 뒤에 다시 펼쳐도 3초 만에 파악</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">⚡️ 실무 꿀팁</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">"옵션별 비교 분석은 grid 카드로 나란히 배치해줘"라고 시키면 의사결정 맥락이 명확해짐</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Case C -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num">C</span>
+              <div>
+                <strong>학습 자료 / 튜토리얼</strong>
+                <span style="display: block; font-size: 0.82rem; color: var(--text-light); font-weight: 500; margin-top: 2px;">신규 팀원 온보딩 및 신규 기술/도구 가이드</span>
+              </div>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">📋 활용 예시</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">신규 개발 환경 세팅, 사내 배포 프로세스 가이드, 사내 라이브러리 사용법</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">💡 왜 압도적인가</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">단계별 스크린샷이나 명령어를 순차적으로 정리해두면, 텍스트 덩어리일 때보다 온보딩 피로가 80% 감소</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">⚡️ 실무 꿀팁</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">"중요한 명령어 블록이나 환경변수 목록은 bg-slate-900 코드 스니펫으로 예쁘게 묶어줘"라고 지시하세요</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Case D -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num">D</span>
+              <div>
+                <strong>프로토타입 / UI 데모</strong>
+                <span style="display: block; font-size: 0.82rem; color: var(--text-light); font-weight: 500; margin-top: 2px;">기획 아이디어나 컴포넌트 마크업 시안 시각화</span>
+              </div>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">📋 활용 예시</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">대시보드 레이아웃, 로그인 폼 시안, 버튼 스타일 가이드, 모달 인터랙션</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">💡 왜 압도적인가</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">실제 작동하는 HTML/CSS/JS로 기획 내용을 직관적으로 데모하고 인터랙티브 요소를 동료들과 즉석 확인 가능</p>
+              </div>
+              <div>
+                <strong style="color: var(--text-main); font-size: 0.88rem; display: block; margin-bottom: 6px;">⚡️ 실무 꿀팁</strong>
+                <p style="font-size: 0.88rem; line-height: 1.5; color: var(--text-muted);">"반응형 모바일을 위한 뷰포트 메타 태그도 꼭 추가해줘"라고 명령하면 폰에서도 시연하기 좋습니다</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CLI GUIDE SECTION -->
+    <section class="section">
+      <div class="section-title-wrapper">
+        <span class="section-label">CLI PERMANENT SETUP</span>
+        <h2 class="section-title">내가 쓰는 CLI 도구에 규칙 영구 설정하기</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin: 12px auto 0 auto; line-height: 1.6; font-weight: 500;">
+          매번 프롬프트 뒤에 "HTML로 만들어줘"라고 치기 귀찮으신가요? 프로젝트 루트나 전역 환경에 설정 파일 하나만 만들어 두면 AI가 알아서 매번 완벽한 HTML 보고서를 생성합니다.
+        </p>
+      </div>
+
+      <div class="cli-grid">
+        <!-- Claude Code -->
+        <div class="cli-card">
+          <div>
+            <div class="cli-brand-header">
+              <div class="cli-icon-badge bg-claude">C</div>
+              <div>
+                <div class="cli-brand-title">Claude Code CLI</div>
+                <div class="cli-brand-subtitle">Anthropic</div>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">프로젝트 루트나 전역에 규칙 파일을 생성하여 강제합니다.</p>
+            
+            <!-- 1. 설정 경로 영역 -->
+            <div style="margin-bottom: 16px;">
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px; letter-spacing: 0.03em;">📂 권장 설정 파일명 및 경로</span>
+              <div class="cli-path-box" id="claude-path" style="background: var(--bg-main); border: 1px solid var(--card-border); padding: 10px 14px; border-radius: 10px; font-family: monospace; font-size: 0.8rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid #d97706;">
+                ./CLAUDE.md
+              </div>
+            </div>
+
+            <!-- 2. 규칙 내용 복사 영역 -->
+            <div>
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px; letter-spacing: 0.03em;">📝 파일에 작성할 규칙 내용 (클릭하여 복사)</span>
+              <div class="cli-code-wrapper" style="position: relative;">
+                <div class="cli-code-block" id="claude-rules"><span class="comment"># ./CLAUDE.md 또는 ~/.claudecode/CLAUDE.md</span>
+<span class="rule-text">## 출력 규칙
+- 공유용 결과물은 반드시 .html 한 파일로 저장하세요.
+- Tailwind CDN과 Pretendard 폰트를 입혀서 한국어로 작성하세요.</span></div>
+                <button class="cli-mini-copy" onclick="copyCliRule('claude-rules', this)" title="규칙 내용 복사">
+                  <svg class="copy-mini-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="cli-tip">
+            💡 <strong>실무 팁:</strong> 실행 시 <code>claude "docs/에 HTML로 분석 보고서 저장"</code>처럼 출력할 디렉토리까지 명시해 주면 깔끔하게 보관됩니다.
+          </div>
+        </div>
+
+        <!-- Codex CLI -->
+        <div class="cli-card">
+          <div>
+            <div class="cli-brand-header">
+              <div class="cli-icon-badge bg-codex">$</div>
+              <div>
+                <div class="cli-brand-title">Codex CLI</div>
+                <div class="cli-brand-subtitle">OpenAI</div>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">지정 폴더 내 에이전트 전용 마인드셋을 조율합니다.</p>
+            
+            <!-- 1. 설정 경로 영역 -->
+            <div style="margin-bottom: 16px;">
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px; letter-spacing: 0.03em;">📂 권장 설정 파일명 및 경로</span>
+              <div class="cli-path-box" id="codex-path" style="background: var(--bg-main); border: 1px solid var(--card-border); padding: 10px 14px; border-radius: 10px; font-family: monospace; font-size: 0.8rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid #0f172a;">
+                ./AGENTS.md
+              </div>
+            </div>
+
+            <!-- 2. 규칙 내용 복사 영역 -->
+            <div>
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px; letter-spacing: 0.03em;">📝 파일에 작성할 규칙 내용 (클릭하여 복사)</span>
+              <div class="cli-code-wrapper" style="position: relative;">
+                <div class="cli-code-block" id="codex-rules"><span class="comment"># ./AGENTS.md 또는 ~/.codex/AGENTS.md</span>
+<span class="rule-text">## 출력 규정
+- 보고 및 공유 목적의 데이터 산출물은 단일 HTML 파일로 빌드하세요.
+- 인라인 혹은 CDN 스타일을 입혀 가독성을 최대로 높이세요.</span></div>
+                <button class="cli-mini-copy" onclick="copyCliRule('codex-rules', this)" title="규칙 내용 복사">
+                  <svg class="copy-mini-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="cli-tip">
+            💡 <strong>실무 팁:</strong> 터미널 쉘 한 줄로 즉시 수행할 땐 <code>codex exec "...HTML로 docs/에 저장"</code>과 같이 호출 구조를 가다듬으세요.
+          </div>
+        </div>
+
+        <!-- Antigravity / Gemini -->
+        <div class="cli-card">
+          <div>
+            <div class="cli-brand-header">
+              <div class="cli-icon-badge bg-gemini">G</div>
+              <div>
+                <div class="cli-brand-title">Antigravity / Gemini</div>
+                <div class="cli-brand-subtitle">Google DeepMind</div>
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">프로젝트 성격에 맞는 출력을 컨벤션 파일로 지정합니다.</p>
+            
+            <!-- 1. 설정 경로 영역 -->
+            <div style="margin-bottom: 16px;">
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px; letter-spacing: 0.03em;">📂 권장 설정 파일명 및 경로</span>
+              <div class="cli-path-box" id="gemini-path" style="background: var(--bg-main); border: 1px solid var(--card-border); padding: 10px 14px; border-radius: 10px; font-family: monospace; font-size: 0.8rem; color: var(--text-main); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid #3b82f6;">
+                ./GEMINI.md
+              </div>
+            </div>
+
+            <!-- 2. 규칙 내용 복사 영역 -->
+            <div>
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px; letter-spacing: 0.03em;">📝 파일에 작성할 규칙 내용 (클릭하여 복사)</span>
+              <div class="cli-code-wrapper" style="position: relative;">
+                <div class="cli-code-block" id="gemini-rules"><span class="comment"># ./GEMINI.md 또는 ~/.gemini/GEMINI.md</span>
+<span class="rule-text">## 출력 컨벤션
+- 팀 동료와 빠른 의사결정이 필요할 땐 .html 확장자로 구성하세요.
+- 바쁜 와플인이 5초 안에 지표를 스캔하도록 직관적으로 요약하세요.</span></div>
+                <button class="cli-mini-copy" onclick="copyCliRule('gemini-rules', this)" title="규칙 내용 복사">
+                  <svg class="copy-mini-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="cli-tip">
+            💡 <strong>실무 팁:</strong> Antigravity IDE 내부에서는 <code>"HTML 보고서 파일로 만들고 브라우저 미리보기까지 바로 열어줘"</code>라고 요청해 한 번에 끝내세요.
+          </div>
+        </div>
+      </div>
+
+      <!-- Golden Rules and Pitfalls -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-top: 30px;">
+        <div style="background: var(--emerald-light); border: 1px solid rgba(16,185,129,0.2); border-radius: 20px; padding: 24px; box-shadow: var(--card-shadow);">
+          <h4 style="color: #065f46; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">✅ 어느 CLI에서나 통하는 3대 골든 룰</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: #047857; font-weight: 500;">
+            <li>🎯 <strong>1. 명확한 목적 선언:</strong> 단순 "정리해줘" 대신 "회의 공유용 대시보드 리포트로 가공해줘"라고 목적을 콕 집어 말하세요.</li>
+            <li>📍 <strong>2. 파일 저장소 지정:</strong> AI가 화면에 긴 코드를 전부 출력하지 않고 특정 폴더에 물리적 파일로 저장하도록 유도하세요.</li>
+            <li>⚡ <strong>3. 3초 인지 구조화:</strong> 중요도가 높은 핵심 지표는 큰 폰트와 상태 표시 배지 색상으로 나타내도록 룰을 심어두세요.</li>
+          </ul>
+        </div>
+        <div style="background: var(--rose-light); border: 1px solid rgba(239,68,68,0.2); border-radius: 20px; padding: 24px; box-shadow: var(--card-shadow);">
+          <h4 style="color: #991b1b; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">⚠️ 프롬프트 작성 시 흔한 3가지 실수</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: #b91c1c; font-weight: 500;">
+            <li>❌ <strong>1. "예쁘게 만들어줘":</strong> 기준이 없는 모호한 단어는 AI의 내장 기본 템플릿(가독성이 끔찍한 날것)을 타게 만듭니다.</li>
+            <li>❌ <strong>2. 복잡한 프레임워크 강제:</strong> CSS/React 컴포넌트 라이브러리 전체를 부르면 단일 파일 실행이 깨지고 용량이 폭발합니다.</li>
+            <li>❌ <strong>3. 매번 밑바닥부터 새로 쓰기:</strong> 한 번 세련된 HTML 보고서를 만들었다면 "그 파일에서 이 수치만 바꿔줘"라고 누적 수정하는 것이 정답입니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section">
+      <div class="section-title-wrapper">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">자주 묻는 질문들</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin: 12px auto 0 auto; line-height: 1.6; font-weight: 500;">
+          HTML 보고서 작성과 공유에 관해 가장 많이 언급되는 질문들을 투명하게 정리했습니다.
+        </p>
+      </div>
+
+      <div class="usecase-box" style="margin-top: 30px;">
+        <!-- Q1 -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num" style="background: rgba(79, 70, 229, 0.08); color: var(--primary);">Q1</span>
+              <span>그럼 마크다운은 영영 쓰지 말라는 거야?</span>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <p><strong>아닙니다. 용도가 다를 뿐입니다.</strong></p>
+            <p style="line-height: 1.6;">AI와의 <strong>대화·짧은 피드백·코드 스니펫</strong>을 주고받을 때는 마크다운이 압도적으로 빠르고 자연스럽습니다. AI와 대화하며 실시간 빌드 중인 작업 과정에서는 .md 포맷이 가장 적합합니다.</p>
+            <p style="line-height: 1.6; margin-top: 8px;">하지만 <strong>동료 공유·기획 리뷰·최종 보고가 목적일 때</strong>는 단 한 번 <code>"이 내용을 깔끔한 단일 HTML 보고서로 만들어줘"</code>라고 요청해 가독성을 끌어올리는 것이 정답입니다.</p>
+          </div>
+        </details>
+
+        <!-- Q2 -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num" style="background: rgba(79, 70, 229, 0.08); color: var(--primary);">Q2</span>
+              <span>난 디자인 감각이 전혀 없는데 괜찮을까?</span>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <p><strong>아무 걱정 하지 않으셔도 됩니다. 디자인은 AI의 몫입니다.</strong></p>
+            <p style="line-height: 1.6;">사용자는 <strong>"예쁘게 디자인해줘"</strong> 같은 추상적인 프롬프트 대신, <strong>"5초 안에 핵심 지표가 스캔되도록 배지를 붙여줘"</strong>, <strong>"중요한 정보는 Harmonious Color Palette(조화로운 색상 칩)로 구분해줘"</strong> 처럼 <em>목적성과 기능</em> 위주로 알려주는 것이 훨씬 효율적입니다.</p>
+            <p style="line-height: 1.6; margin-top: 8px;">결과물이 아쉬울 때는 <code>"이 테이블의 간격을 더 넓히고 모서리를 둥글게 깎아줘"</code>라며 콕 집어 점진적으로 보완하면 손쉽게 수려한 리포트가 완성됩니다.</p>
+          </div>
+        </details>
+
+        <!-- Q3 -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num" style="background: rgba(79, 70, 229, 0.08); color: var(--primary);">Q3</span>
+              <span>완성된 HTML 보고서는 동료에게 어떻게 공유해?</span>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <p><strong>생성된 단일 <code>.html</code> 파일만 전달하면 끝입니다.</strong></p>
+            <p style="line-height: 1.6;">슬랙, 이메일, 클라우드 드라이브 등 어떠한 채널로든 전송해 보세요. 동료는 별도의 뷰어나 개발 환경 세팅 없이 <strong>파일을 더블클릭하는 것만으로 브라우저에서 환상적인 레이아웃을 그대로 감상</strong>할 수 있습니다.</p>
+            <p style="line-height: 1.6; margin-top: 8px;">인터넷이 연결된 최초 로딩 시 Tailwind CDN 및 Pretendard 폰트 시스템이 백그라운드에서 부드럽게 캐싱 및 구동됩니다.</p>
+          </div>
+        </details>
+
+        <!-- Q4 -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num" style="background: rgba(79, 70, 229, 0.08); color: var(--primary);">Q4</span>
+              <span>사내 기밀이나 민감한 데이터가 포함되어도 안전해?</span>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content">
+            <p><strong>보안 수준은 마크다운 파일과 완벽히 동일하며 안전합니다.</strong></p>
+            <p style="line-height: 1.6;">생성된 HTML은 사용자의 로컬 컴퓨터에서 동작하는 순수 클라이언트사이드 파일입니다. 데이터가 외부 미지의 서버로 유출되거나 통신하는 일은 절대로 발생하지 않습니다.</p>
+            <p style="line-height: 1.6; margin-top: 8px;">다만 스타일 처리를 위한 스타일시트(Tailwind CDN) 파일만 공용 인터넷 서버에서 내려받을 뿐입니다. 만약 <strong>인터넷 연결이 전혀 불가능한 폐쇄형 내부 인프라망</strong>에서 구동해야 한다면, AI에게 <code>"Tailwind 스타일링을 CDN이 아니라 인라인 CSS 스타일로 직접 박아줘"</code>라고 요청하시면 오프라인에서도 완전 무결하게 작동합니다.</p>
+          </div>
+        </details>
+
+        <!-- Q5 -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num" style="background: rgba(79, 70, 229, 0.08); color: var(--primary);">Q5</span>
+              <span>노션, 구글 닥스, PPT가 있는데 굳이 HTML을 고집해야 해?</span>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content" style="padding-bottom: 24px;">
+            <p><strong>각 도구의 성격과 비즈니스 생산성의 차이가 핵심입니다.</strong></p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0 0 0;">
+              <div style="background: var(--bg-main); border: 1px solid var(--card-border); padding: 18px; border-radius: 16px;">
+                <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 8px;">💡 HTML 보고서의 절대적 강점</strong>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; padding: 0; margin: 0; color: var(--text-muted);">
+                  <li>✨ AI가 <strong>단 몇 초 만에</strong> 완성도 높은 시각화 구조를 잡음</li>
+                  <li>🔑 별도의 가입·초대·조직 권한 승인 등의 번거로움 Zero</li>
+                  <li>💾 시간이 흘러도 플랫폼 의존성 없이 영구 보존 가능한 단일 파일</li>
+                  <li>📊 클릭에 반응하는 차트 등 환상적인 상호작용 구현 가능</li>
+                </ul>
+              </div>
+              <div style="background: var(--bg-main); border: 1px solid var(--card-border); padding: 18px; border-radius: 16px;">
+                <strong style="color: var(--text-muted); font-size: 0.95rem; display: block; margin-bottom: 8px;">🛠️ 기존 협업 도구가 더 알맞은 상황</strong>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; padding: 0; margin: 0; color: var(--text-muted);">
+                  <li>👥 여러 부서가 동시에 모여 실시간 동시 수정을 해야 함 → <strong>노션 / 구글 닥스</strong></li>
+                  <li>🎤 페이지 단위의 스크린 발표 슬라이드가 주 목적인 경우 → <strong>파워포인트 / 키노트</strong></li>
+                  <li>🔍 전사 위키 구축이나 사내 통합 검색 노출이 핵심일 때 → <strong>노션 / 컨플루언스</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Q6 -->
+        <details>
+          <summary>
+            <div class="summary-left">
+              <span class="summary-num" style="background: rgba(79, 70, 229, 0.08); color: var(--primary);">Q6</span>
+              <span>HTML은 토큰을 더 소모하고 AI 응답 속도도 조금 더 느리지 않아?</span>
+            </div>
+            <svg class="summary-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-content" style="padding-bottom: 24px;">
+            <p><strong>사실입니다. 단기적으론 비용과 시간 소모가 살짝 더 큽니다.</strong></p>
+            <p style="line-height: 1.6; margin-bottom: 16px;">
+              HTML은 UI 구조와 화려한 스타일시트를 동반하므로 마크다운에 비해
+              <strong>토큰 소모량이 약 1.5~2배 많고 응답 빌드 시간도 몇 초 가량 더 지연</strong>됩니다.
+              단순 API 텍스트 단가만 비교해보면 마크다운이 저렴해 보입니다.
+            </p>
+
+            <!-- 보이는 비용 vs 안 보이는 비용 비교 카드 -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0 0 0;">
+              <div style="background: var(--bg-main); border: 1px solid var(--card-border); padding: 20px; border-radius: 16px;">
+                <span style="font-size: 0.72rem; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 4px; letter-spacing: 0.03em;">💸 눈에 보이는 단기 비용</span>
+                <span style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); display: block; margin-bottom: 12px;">+ 단돈 몇십 원</span>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; padding: 0; margin: 0; color: var(--text-muted);">
+                  <li>• API 토큰 1.5~2배 소모</li>
+                  <li>• 최초 파일 완성까지 몇 초 더 소요</li>
+                  <li>• 즉각적인 텍스트 단순 전송 비용 발생</li>
+                </ul>
+              </div>
+              <div style="background: var(--rose-light); border: 1px solid rgba(239,68,68,0.15); padding: 20px; border-radius: 16px;">
+                <span style="font-size: 0.72rem; font-weight: 800; color: #b91c1c; display: block; margin-bottom: 4px; letter-spacing: 0.03em;">⚠️ 보이지 않는 치명적인 기회비용</span>
+                <span style="font-size: 1.5rem; font-weight: 800; color: #991b1b; display: block; margin-bottom: 12px;">셀 수 없는 무한 손실</span>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; padding: 0; margin: 0; color: #b91c1c; font-weight: 500;">
+                  <li>• 가독성이 떨어져 동료가 대충 읽고 지나친 기획서</li>
+                  <li>• 줄글 뭉치에 파묻혀 동료가 놓쳐버린 핵심 비즈니스 인사이트</li>
+                  <li>• 설명 보완을 위해 "이해하기 쉽게 다시 작성해줘" 무한 재요청</li>
+                  <li>• 회의 시간 내 의사결정 지연 및 불필요한 추가 회의 발생</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- 명언 인용 배너 -->
+            <div style="background: var(--bg-main); border-left: 4px solid var(--accent); padding: 20px; border-radius: 8px 16px 16px 8px; margin-top: 16px;">
+              <blockquote style="font-size: 0.95rem; font-weight: 600; line-height: 1.6; color: var(--text-main); margin: 0; font-style: italic;">
+                "싸고 빠르게 생성된 마크다운 결과물도 매력적이지만, 결국 가장 중요한 목적은 AI가 제안한 핵심 가치와 기획을 인간인 우리가 얼마나 신속하고 정밀하게 인지하고 의사결정으로 이끌어내느냐에 있습니다."
+              </blockquote>
+              <cite style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 8px; font-style: normal; font-weight: 700;">— 기원우 / IT기획운영팀</cite>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- DYNAMIC CTA / PROMPT COPY BOX -->
+    <section class="section">
+      <div class="cta-prompt-box">
+        <div class="cta-header">
+          <h3>🪄 바로 사용할 수 있는 프롬프트</h3>
+          <p>AI에게 무언가를 지시할 때, 평소에 쓰던 지시어 끝자락에 아래 마법의 한 줄을 추가해보세요. 디자인 실력이 전혀 없어도, AI가 가장 눈부신 레이아웃으로 결과를 가공합니다.</p>
+        </div>
+
+        <div class="prompt-snippet">
+          <div class="prompt-code" id="promptText">
+            "결과물을 단일 <strong>HTML 파일</strong>로 만들어줘. <strong>Pretendard 폰트</strong>와 <strong>Tailwind CDN</strong>을 입히고, 바쁜 와플인이 5초 만에 지표를 스캔할 수 있도록 직관적이고 세련된 대시보드 리포트 스타일로 디자인해줘."
+          </div>
+          <button class="copy-btn" onclick="copyPrompt()">
+            <svg id="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-text">복사하기</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" style="margin-top: 80px; padding-bottom: 40px; border-top: 1px solid rgba(15, 23, 42, 0.05);">
+      <p style="font-weight: 600; color: var(--text-muted); font-size: 0.95rem;">💡 텍스트 뭉치 대신 단 5초 만에 읽히는 아름다운 리포트로 동료의 시간을 아껴주세요.</p>
+      <p style="margin-top: 12px; color: var(--text-light); font-size: 0.82rem;">
+        본 보고서는 바쁜 와플인들의 신속한 의사결정과 효율적인 사내 AI 협업 문화를 돕기 위해 작성되었습니다.
+        <a href="#" style="margin-left: 12px; font-weight: 700;">맨 위로 이동 ↑</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Tab switching interaction
+    function switchTab(mode) {
+      const htmlPanel = document.getElementById('html-panel');
+      const mdPanel = document.getElementById('md-panel');
+      const buttons = document.querySelectorAll('.tab-btn');
+
+      if (mode === 'html') {
+        htmlPanel.style.display = 'flex';
+        mdPanel.style.display = 'none';
+        buttons[0].classList.add('active');
+        buttons[1].classList.remove('active');
+      } else {
+        htmlPanel.style.display = 'none';
+        mdPanel.style.display = 'flex';
+        buttons[0].classList.remove('active');
+        buttons[1].classList.add('active');
+      }
+    }
+
+    // Modern Clipboard Copy Interaction
+    function copyPrompt() {
+      // Dynamic clean text extraction
+      const codeElement = document.getElementById('promptText');
+      const cleanText = codeElement.innerText.replace(/"/g, '').trim();
+
+      navigator.clipboard.writeText(cleanText).then(() => {
+        const copyBtn = document.querySelector('.copy-btn');
+        const copyText = document.getElementById('copy-text');
+        const copyIcon = document.getElementById('copy-icon');
+
+        // Visual Feedback State
+        copyBtn.style.background = 'var(--emerald)';
+        copyText.textContent = '복사 완료!';
+        
+        // Success SVG Checkmark
+        copyIcon.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+        setTimeout(() => {
+          copyBtn.style.background = 'var(--primary)';
+          copyText.textContent = '복사하기';
+          // Revert back to copy icon
+          copyIcon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
+        }, 2000);
+      }).catch(err => {
+        console.error('클립보드 복사 실패:', err);
+      });
+    }
+
+    // Interactive Clipboard Copy for CLI mini codes
+    function copyCliRule(id, btnElement) {
+      const container = document.getElementById(id);
+      const textToCopy = container.querySelector('.rule-text').innerText.trim();
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalIcon = btnElement.innerHTML;
+        
+        // Dynamic active state styles
+        btnElement.style.background = 'var(--emerald)';
+        btnElement.style.color = '#fff';
+        btnElement.style.borderColor = 'rgba(16,185,129,0.3)';
+        btnElement.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+        setTimeout(() => {
+          btnElement.style.background = 'rgba(255, 255, 255, 0.08)';
+          btnElement.style.color = '#94a3b8';
+          btnElement.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+          btnElement.innerHTML = originalIcon;
+        }, 1500);
+      }).catch(err => {
+        console.error('클립보드 복사 실패:', err);
+      });
+    }
+
+
+  </script>
+</body>
+</html>
